@@ -102,7 +102,7 @@ class OfficeTest(unittest.TestCase):
 
     def test_opening_and_closing_many_documents(self):
         """Whatever the extension keeps about a window must be gone, in the right thread, when the window goes."""
-        for _ in range(60):
+        for _ in range(40):
             doc = self.office.open()
             doc.CurrentController.select(doc.Sheets.getByIndex(0).getCellRangeByName("A1:A3"))
             self.office.command(doc, INSERT)

@@ -330,6 +330,9 @@ class Watcher(unohelper.Base, XEnhancedMouseClickHandler, XKeyHandler):
         return False
 
     def disposing(self, source):
+        # Python frees this object later and in a thread of its own, where touching a window of
+        # LibreOffice brings the program down. So the window is let go here.
+        self.view = None
         forget(self)
 
     # Tools
@@ -384,8 +387,7 @@ watchers = []
 
 
 def forget(watcher):
-    if watcher in watchers:
-        watchers.remove(watcher)
+    watchers[:] = [w for w in watchers if w is not watcher]
 
 
 def watch(ctx, doc):

@@ -100,6 +100,15 @@ class OfficeTest(unittest.TestCase):
         self.run_on("A1:A2", INSERT)
         self.assertEqual([self.shown("A1"), self.shown("A2")], ["☑", "☐"])
 
+    def test_opening_and_closing_many_documents(self):
+        """Whatever the extension keeps about a window must be gone, in the right thread, when the window goes."""
+        for _ in range(60):
+            doc = self.office.open()
+            doc.CurrentController.select(doc.Sheets.getByIndex(0).getCellRangeByName("A1:A3"))
+            self.office.command(doc, INSERT)
+            doc.close(True)
+        self.assertIsNone(self.office.process.poll(), "LibreOffice is still running")
+
     def test_nothing_to_say_when_everything_went_well(self):
         self.run_on("A1:A3", INSERT)
         self.assertFalse(self.doc.CurrentController.hasInfobar(BAR))

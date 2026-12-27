@@ -333,10 +333,13 @@ class Watcher(unohelper.Base, XEnhancedMouseClickHandler, XKeyHandler):
         return False
 
     def disposing(self, source):
-        # Python frees this object later and in a thread of its own, where touching a window of
-        # LibreOffice brings the program down. So the window is let go here.
-        self.view = None
-        forget(self)
+        """The window is closing. By itself, LibreOffice only says goodbye to the listeners of the mouse
+        when the window is already half destroyed, so they are taken off here, while it is still whole."""
+        view, self.view = self.view, None
+        if view is not None:
+            watchers.remove(self)
+            view.removeEnhancedMouseClickHandler(self)
+            view.removeKeyHandler(self)
 
     # Tools
 
@@ -389,10 +392,6 @@ def command_enabled(ctx, frame, command):
 watchers = []
 
 
-def forget(watcher):
-    watchers[:] = [w for w in watchers if w is not watcher]
-
-
 def watch(ctx, doc):
     if doc is None or not doc.supportsService(CALC):
         return
@@ -403,9 +402,10 @@ def watch(ctx, doc):
         if not hasattr(view, "addEnhancedMouseClickHandler") or any(w.view == view for w in watchers):
             continue
         watcher = Watcher(ctx, view)
+        watchers.append(watcher)
+        view.addEventListener(watcher)
         view.addEnhancedMouseClickHandler(watcher)
         view.addKeyHandler(watcher)
-        watchers.append(watcher)
 
 
 # ---- What LibreOffice calls ---------------------------------------------------------------------

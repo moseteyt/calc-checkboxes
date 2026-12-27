@@ -42,7 +42,7 @@ class ScreenTest(unittest.TestCase):
         time.sleep(0.6)  # Two quick clicks from different tests must not add up to a double click.
 
     def tearDown(self):
-        self.doc.close(True)
+        self.office.shut(self.doc)
 
     # Tools
 

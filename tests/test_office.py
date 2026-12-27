@@ -47,7 +47,7 @@ class OfficeTest(unittest.TestCase):
         self.sheet = self.doc.Sheets.getByIndex(0)
 
     def tearDown(self):
-        self.doc.close(True)
+        self.office.shut(self.doc)
 
     def cell(self, name):
         return self.sheet.getCellRangeByName(name)
@@ -100,7 +100,7 @@ class OfficeTest(unittest.TestCase):
         with zipfile.ZipFile(path, "w") as book:
             for name, content in SMALLEST_WORKBOOK.items():
                 book.writestr(name, content.replace("ROWS", rows))
-        self.doc.close(True)
+        self.office.shut(self.doc)
         self.doc = self.office.open(path.as_uri())
         self.sheet = self.doc.Sheets.getByIndex(0)
         self.assertEqual([self.shown("A1"), self.shown("A2")], ["TRUE", "FALSE"])
@@ -113,7 +113,7 @@ class OfficeTest(unittest.TestCase):
             doc = self.office.open()
             doc.CurrentController.select(doc.Sheets.getByIndex(0).getCellRangeByName("A1:A3"))
             self.office.command(doc, INSERT)
-            doc.close(True)
+            self.office.shut(doc)
         self.assertIsNone(self.office.process.poll(), "LibreOffice is still running")
 
     def test_nothing_to_say_when_everything_went_well(self):
@@ -174,7 +174,7 @@ class OfficeTest(unittest.TestCase):
                     sheet = copy.Sheets.getByIndex(0)
                     self.assertEqual([sheet.getCellRangeByName(c).String for c in ("A1", "A2")], ["☐", "☑"])
                 finally:
-                    copy.close(True)
+                    self.office.shut(copy)
 
     def test_excel_gets_plain_numbers_and_a_format_it_understands(self):
         self.run_on("A1", INSERT)

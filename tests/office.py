@@ -91,6 +91,13 @@ class Office:
         doc.CurrentController.Frame.activate()
         self.create("com.sun.star.frame.DispatchHelper").executeDispatch(doc.CurrentController.Frame, url, "", 0, ())
 
+    def shut(self, doc):
+        """Close a document. LibreOffice 26.8 for Windows sometimes falls when one is closed right after a
+        change, with or without this extension (11 times in 1413 without it); no person is that fast."""
+        if sys.platform == "win32":
+            time.sleep(0.4)
+        doc.close(True)
+
     def close(self):
         try:
             self.desktop.terminate()

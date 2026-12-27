@@ -107,8 +107,11 @@ def clipped(cells):
     return sheet.getCellRangeByPosition(*area) if core.size(area) else None
 
 
-def pieces(ranges):
-    return [ranges.getByIndex(i) for i in range(ranges.Count)]
+def pieces(cells, answer):
+    """The areas that a question about some cells found. Asked about an empty D2, LibreOffice 24.2 may
+    answer with B2, so whatever is outside of the cells is dropped."""
+    answer = answer.queryIntersection(cells.RangeAddress)
+    return [answer.getByIndex(i) for i in range(answer.Count)]
 
 
 def has_box(doc, cells):
@@ -126,7 +129,7 @@ def is_box(doc, cell):
 
 def boxes_in(doc, cells):
     """The ticked and unticked boxes inside, as areas in which every cell is a box."""
-    for numbers in pieces(cells.queryContentCells(VALUE)):
+    for numbers in pieces(cells, cells.queryContentCells(VALUE)):
         alike = numbers.getCellFormatRanges()
         for i in range(alike.Count):
             part = alike.getByIndex(i)
@@ -204,9 +207,9 @@ def insert(ctx, view):
 
     empty, boxes, skipped = [], [], 0
     for area in (part for whole in areas for part in visible_part(whole)):
-        blank = pieces(area.queryEmptyCells())
+        blank = pieces(area, area.queryEmptyCells())
         numbers = []
-        for piece in pieces(area.queryContentCells(VALUE)):
+        for piece in pieces(area, area.queryContentCells(VALUE)):
             left, top, _, _ = corners(piece)
             rows = piece.getDataArray()
             if all(core.is_state(v) for row in rows for v in row):
@@ -219,9 +222,9 @@ def insert(ctx, view):
                     else:
                         skipped += 1
         # The result of a formula can be shown as a box too, but clicking on it changes nothing.
-        results = pieces(area.queryFormulaCells(NUMERIC_RESULT))
-        skipped += sum(core.size(corners(p)) for p in pieces(area.queryContentCells(STRING | DATETIME)))
-        skipped += sum(core.size(corners(p)) for p in pieces(area.queryContentCells(FORMULA)))
+        results = pieces(area, area.queryFormulaCells(NUMERIC_RESULT))
+        skipped += sum(core.size(corners(p)) for p in pieces(area, area.queryContentCells(STRING | DATETIME)))
+        skipped += sum(core.size(corners(p)) for p in pieces(area, area.queryContentCells(FORMULA)))
         skipped -= sum(core.size(corners(p)) for p in results)
         empty += blank
         boxes += blank + numbers + results

@@ -145,8 +145,7 @@ class ScreenTest(unittest.TestCase):
         for key in ("space", "x", "Return"):
             self.screen.key(key)
         self.wait(lambda: self.cell("D2").String == " x")
-        self.assertEqual(self.cell("D2").String, " x")
-        self.assertEqual(self.column(), "☐☐☐☐☐")
+        self.assertEqual((self.cell("D2").String, self.column()), (" x", "☐☐☐☐☐"))
 
     def test_locked_cells_and_formulas_do_not_change(self):
         self.cell("B2").Formula = "=1=1"

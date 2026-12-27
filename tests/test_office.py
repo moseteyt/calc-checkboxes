@@ -86,6 +86,13 @@ class OfficeTest(unittest.TestCase):
         self.assertNotIn("☐", self.shown("A7"))
         self.assertTrue(self.doc.CurrentController.hasInfobar(BAR), "it says that some cells were skipped")
 
+    def test_only_the_selected_cells_change(self):
+        """Asked about the empty D2, LibreOffice 24.2 answers with B2."""
+        for row in range(2, 7):
+            self.cell(f"B{row}").Value = 1
+        self.run_on("D2", INSERT)
+        self.assertEqual([self.shown(c) for c in ("B2", "D2")], ["1", "☐"])
+
     def test_the_checkboxes_of_excel_become_boxes(self):
         """Excel saves them as TRUE and FALSE."""
         path = self.office.home / "from-excel.xlsx"

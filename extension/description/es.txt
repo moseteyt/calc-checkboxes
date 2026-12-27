@@ -1,0 +1,1 @@
+Casillas de verificación en las celdas de Calc: Insertar > Casilla, y luego se marcan con un clic o con la barra espaciadora.

@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-26.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install LibreOffice
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq --no-install-recommends libreoffice-calc python3-uno xvfb libxtst6 fonts-dejavu-core
+          soffice --version
+      - run: /usr/bin/python3 -m unittest tests/test_core.py
+      - run: /usr/bin/python3 -m unittest -v tests/test_office.py
+      - run: /usr/bin/python3 -m unittest -v tests/test_screen.py
+      - run: python3 build.py
+      - uses: actions/upload-artifact@v7
+        if: matrix.os == 'ubuntu-26.04'
+        with:
+          name: extension
+          path: dist/*.oxt
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      SOFFICE: C:\Program Files\LibreOffice\program\soffice.exe
+      PYTHONUTF8: 1
+    steps:
+      - uses: actions/checkout@v7
+      - run: choco install libreoffice-fresh -y --no-progress
+      - run: '& "C:\Program Files\LibreOffice\program\python.exe" -m unittest tests/test_core.py'
+      - run: '& "C:\Program Files\LibreOffice\program\python.exe" -m unittest -v tests/test_office.py'
+
+  macos:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    env:
+      SOFFICE: /Applications/LibreOffice.app/Contents/MacOS/soffice
+    steps:
+      - uses: actions/checkout@v7
+      - run: brew install --cask libreoffice
+      - run: /Applications/LibreOffice.app/Contents/Resources/python -m unittest tests/test_core.py
+      - run: /Applications/LibreOffice.app/Contents/Resources/python -m unittest -v tests/test_office.py

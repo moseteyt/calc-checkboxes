@@ -1,0 +1,1 @@
+Checkboxes in the cells of Calc: Insert > Checkbox, and then tick them with a click or the space bar.

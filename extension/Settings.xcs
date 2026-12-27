@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<oor:component-schema xmlns:oor="http://openoffice.org/2001/registry" xmlns:xs="http://www.w3.org/2001/XMLSchema" oor:package="io.github.moseteyt" oor:name="calccheckboxes" xml:lang="en-US">
+  <component>
+    <group oor:name="Settings">
+      <prop oor:name="DoubleClick" oor:type="xs:boolean" oor:nillable="false">
+        <value>false</value>
+      </prop>
+    </group>
+  </component>
+</oor:component-schema>

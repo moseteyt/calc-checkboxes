@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<oor:component-data xmlns:oor="http://openoffice.org/2001/registry" xmlns:xs="http://www.w3.org/2001/XMLSchema" oor:package="org.openoffice.Office" oor:name="Addons">
+  <node oor:name="AddonUI">
+    <node oor:name="OfficeMenuBarMerging">
+      <node oor:name="io.github.moseteyt.calc-checkboxes" oor:op="replace">
+        <node oor:name="S1" oor:op="replace">
+          <prop oor:name="MergePoint"><value>.uno:InsertMenu\.uno:HyperlinkDialog</value></prop>
+          <prop oor:name="MergeCommand"><value>AddBefore</value></prop>
+          <prop oor:name="MergeFallback"><value>AddPath</value></prop>
+          <prop oor:name="MergeContext"><value>com.sun.star.sheet.SpreadsheetDocument</value></prop>
+          <node oor:name="MenuItems">
+            <node oor:name="N1" oor:op="replace">
+              <prop oor:name="Context"><value>com.sun.star.sheet.SpreadsheetDocument</value></prop>
+              <prop oor:name="URL"><value>service:io.github.moseteyt.CalcCheckboxes?insert</value></prop>
+              <prop oor:name="Title">
+                <value xml:lang="en">Checkbox</value>
+                <value xml:lang="es">Casilla</value>
+              </prop>
+              <prop oor:name="Target"><value>_self</value></prop>
+            </node>
+            <node oor:name="N2" oor:op="replace">
+              <prop oor:name="Context"><value>com.sun.star.sheet.SpreadsheetDocument</value></prop>
+              <prop oor:name="URL"><value></value></prop>
+              <prop oor:name="Title">
+                <value xml:lang="en">Checkbox options</value>
+                <value xml:lang="es">Opciones de las casillas</value>
+              </prop>
+              <node oor:name="Submenu">
+                <node oor:name="M1" oor:op="replace">
+                  <prop oor:name="Context"><value>com.sun.star.sheet.SpreadsheetDocument</value></prop>
+                  <prop oor:name="URL"><value>service:io.github.moseteyt.CalcCheckboxes?remove</value></prop>
+                  <prop oor:name="Title">
+                    <value xml:lang="en">Turn boxes back into TRUE and FALSE</value>
+                    <value xml:lang="es">Convertir las casillas en VERDADERO y FALSO</value>
+                  </prop>
+                  <prop oor:name="Target"><value>_self</value></prop>
+                </node>
+                <node oor:name="M2" oor:op="replace">
+                  <prop oor:name="Context"><value>com.sun.star.sheet.SpreadsheetDocument</value></prop>
+                  <prop oor:name="URL"><value>service:io.github.moseteyt.CalcCheckboxes?click</value></prop>
+                  <prop oor:name="Title">
+                    <value xml:lang="en">Switch between one click and double click</value>
+                    <value xml:lang="es">Cambiar entre un clic y doble clic</value>
+                  </prop>
+                  <prop oor:name="Target"><value>_self</value></prop>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+    </node>
+  </node>
+</oor:component-data>
